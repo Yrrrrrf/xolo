@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description"
+      content="Try flame, lightning, green waves, frost, and gravity welcome transitions in Xolo.">
+    <title>Xolo · Welcome transitions</title>
+    <link rel="icon" href="/effects/flame/mark.svg" type="image/svg+xml">
+    <link rel="stylesheet" href="/style.css">
+    <script type="module" src="/demo.js"></script>
+  </head>
+  <body>
+    <main class="workbench" id="app">
+      <div class="hero">
+        <div class="intro-copy">
+          <h1>Xolo</h1>
+          <p>Five welcome transitions, each with its own mark and soundtrack.</p>
+        </div>
+        <div class="hero-mark">
+          <img src="/effects/flame/mark.svg" alt="yrrrrrf flame logo" width="512"
+            height="512">
+        </div>
+      </div>
+      <div class="effects" role="group" aria-label="Play a transition">
+        <button class="effect flame" type="button" data-effect="flame">
+          <span class="effect-art"
+            aria-hidden="true"><img src="/effects/flame/mark.svg" alt=""></span>
+          <span class="effect-name">Flame</span>
+          <span class="effect-description">Sparks and a burn-through</span>
+        </button>
+        <button class="effect lightning" type="button" data-effect="lightning">
+          <span class="effect-art"
+            aria-hidden="true"><img src="/effects/lightning/mark.svg" alt=""></span>
+          <span class="effect-name">Lightning</span>
+          <span
+            class="effect-description">Electric arcs split the cover</span>
+        </button>
+        <button class="effect waves" type="button" data-effect="waves">
+          <span class="effect-art"
+            aria-hidden="true"><img src="/effects/waves/mark.svg" alt=""></span>
+          <span class="effect-name">Green waves</span>
+          <span
+            class="effect-description">A foaming tide clears the screen</span>
+        </button>
+        <button class="effect frost" type="button" data-effect="frost">
+          <span class="effect-art"
+            aria-hidden="true"><img src="/effects/frost/mark.svg" alt=""></span>
+          <span class="effect-name">Frost</span>
+          <span class="effect-description">Ice grows and shatters</span>
+        </button>
+        <button class="effect gravity" type="button" data-effect="gravity">
+          <span class="effect-art"
+            aria-hidden="true"><img src="/effects/gravity/mark.svg" alt=""></span>
+          <span class="effect-name">Gravity</span>
+          <span
+            class="effect-description">A black hole pulls in the cover</span>
+        </button>
+      </div>
+      <div class="controls">
+        <p>While it plays, press <kbd>Y</kbd> or double-tap the mark for the Easter egg. <kbd>Esc</kbd> skips.</p>
+        <label><input id="sound" type="checkbox" checked> Sound effects</label>
+      </div>
+      <p id="status" role="status"></p>
+    </main>
+    <main id="secret" class="alternate" hidden>
+      <h1>yrrrrrf</h1><button type="button" data-return>Back to Xolo</button>
+    </main>
+    <main id="lab" class="alternate" hidden>
+      <h1>Signal lab</h1><button type="button" data-return>Back to Xolo</button>
+    </main>
+    <main id="orbit" class="alternate" hidden>
+      <h1>Orbit room</h1><button type="button" data-return>Back to Xolo</button>
+    </main>
+  </body>
+</html>

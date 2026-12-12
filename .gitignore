@@ -1,0 +1,16 @@
+# all that start with a dot except .gitignore
+.*
+!.gitignore
+
+# lock files (from various package managers)
+*.lock
+
+# generated files
+node_modules
+build
+dist
+npm
+coverage
+
+# ide configuration files
+**.code-workspace

@@ -1,0 +1,302 @@
+:root {
+  color-scheme: dark;
+  font-family: ui-sans-serif, system-ui, sans-serif;
+  color: #f6f2f4;
+  background: #121016;
+  --secondary: #bdb3c1;
+}
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+[hidden] {
+  display: none !important;
+}
+body {
+  min-height: 100svh;
+  margin: 0;
+  padding: clamp(1.25rem, 4.5vw, 4rem);
+  display: grid;
+  place-items: center;
+  background:
+    radial-gradient(ellipse at 82% 12%, #2a1724, transparent 48%),
+    radial-gradient(ellipse at 12% 90%, #161520, transparent 45%),
+    #121016;
+}
+.workbench {
+  width: min(100%, 64rem);
+}
+.hero {
+  display: grid;
+  grid-template-columns: 1fr minmax(12rem, .8fr);
+  min-height: clamp(15rem, 27vw, 20rem);
+  align-items: center;
+  margin-bottom: clamp(1.45rem, 4vw, 2.5rem);
+}
+h1 {
+  color: #fff6f7;
+  margin: 0;
+  font-size: clamp(4.8rem, 11vw, 9rem);
+  font-weight: 680;
+  line-height: .86;
+  letter-spacing: -.095em;
+}
+.intro-copy {
+  position: relative;
+  z-index: 1;
+}
+.intro-copy p {
+  color: var(--secondary);
+  line-height: 1.5;
+  margin: 1.25rem 0 0;
+  font-size: clamp(1rem, 1.8vw, 1.23rem);
+}
+.hero-mark {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 100%;
+  min-height: 100%;
+  isolation: isolate;
+}
+.hero-mark::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  width: min(100%, 23rem);
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: radial-gradient(closest-side, #ea668a35, #fe814412 61%,
+    transparent);
+}
+.hero-mark img {
+  display: block;
+  width: min(72%, 17.5rem);
+  height: auto;
+  filter: drop-shadow(0 21px 43px #f06e6359);
+}
+.effects {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: .8rem;
+}
+button {
+  cursor: pointer;
+  font: inherit;
+  color: inherit;
+}
+button:focus-visible,
+input:focus-visible {
+  outline: 2px solid #ffe1ac;
+  outline-offset: 5px;
+}
+.effect {
+  display: grid;
+  text-align: left;
+  overflow: hidden;
+  padding: 0 1rem 1rem;
+  border-radius: .9rem;
+  border: 1px solid #ffffff24;
+  background: #ffffff08;
+  transition: background .16s, border-color .16s;
+}
+.effect:hover {
+  background: #ffffff12;
+  border-color: var(--accent);
+}
+.effect-art {
+  position: relative;
+  display: block;
+  isolation: isolate;
+  overflow: hidden;
+  margin: 0 -1rem .85rem;
+  height: clamp(3.5rem, 7vw, 5.6rem);
+  border-bottom: 1px solid #ffffff17;
+}
+.effect-art::after {
+  position: absolute;
+  content: "";
+  inset: 0;
+}
+.effect-art img {
+  position: absolute;
+  z-index: 1;
+  inset: 0;
+  margin: auto;
+  height: 73%;
+  width: auto;
+  filter: drop-shadow(0 2px 8px #0907119c);
+}
+.flame {
+  --accent: #ff9979;
+}
+.flame .effect-art {
+  background: radial-gradient(ellipse at 52% 100%, #f1955a65, #8c3a393d 46%,
+    transparent 72%), #21141d;
+}
+.flame .effect-art::after {
+  background:
+    radial-gradient(circle at 43% 77%, #ffd3a2 0 1px, transparent 2px),
+    radial-gradient(circle at 68% 49%, #ffc08c 0 1px, transparent 2px),
+    radial-gradient(circle at 58% 35%, #ff9e7c 0 1px, transparent 2px),
+    radial-gradient(ellipse at 50% 115%, #ffac6ecc, transparent 62%);
+}
+.lightning {
+  --accent: #a5b9fe;
+}
+.lightning .effect-art {
+  background: radial-gradient(ellipse at 50% 68%, #435fce6e, transparent 68%),
+    #11172a;
+}
+.lightning .effect-art::after {
+  background: linear-gradient(100deg, transparent, #8fa8ff 15%, #e8f8ff 49%,
+    #5e7eff 78%, transparent);
+  clip-path: polygon(0 87%, 32% 44%, 41% 66%, 65% 25%, 72% 44%, 100% 7%, 72%
+    50%, 65% 30%, 40% 73%, 32% 49%);
+}
+.waves {
+  --accent: #90f8b0;
+}
+.waves .effect-art {
+  background: radial-gradient(ellipse at 55% 96%, #14b67466, transparent 67%),
+    #0d201b;
+}
+.waves .effect-art::after {
+  background: repeating-radial-gradient(ellipse at 30% 125%, transparent 0 11px,
+    #74fbc065 12px 13px, transparent 14px 23px);
+  transform: skewY(-6deg) scale(1.13);
+}
+.frost {
+  --accent: #b2e5ff;
+}
+.frost .effect-art {
+  background: radial-gradient(ellipse at 47% 78%, #3a92ce78, transparent 67%),
+    #11243b;
+}
+.frost .effect-art::after {
+  background: conic-gradient(from 14deg at 48% 52%, #84b8e627 8%, transparent 9%
+    26%, #85c6fb42 27% 42%, transparent 43% 65%, #c5edff29 66% 80%, transparent
+    81%);
+}
+.gravity {
+  --accent: #e48df9;
+}
+.gravity .effect-art {
+  background: radial-gradient(ellipse at center, #491166, #301653 35%,
+    transparent 73%), #1b112a;
+}
+.gravity .effect-art::after {
+  background: repeating-radial-gradient(ellipse at 50% 50%, transparent 0 7px,
+    #be60f832 8px 9px, transparent 10px 19px);
+  transform: rotate(-13deg) scale(1.22);
+}
+.effect-name {
+  font-weight: 650;
+  font-size: 1.12rem;
+}
+.effect-description {
+  color: var(--secondary);
+  margin-top: .23rem;
+  font-size: .875rem;
+}
+.controls {
+  display: flex;
+  gap: .7rem 1.2rem;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  margin-top: .85rem;
+  color: var(--secondary);
+  font-size: .9rem;
+}
+.controls p {
+  margin: 0;
+  line-height: 1.65;
+}
+.controls label {
+  display: flex;
+  align-items: center;
+  gap: .44rem;
+  cursor: pointer;
+}
+.controls input {
+  width: 1rem;
+  height: 1rem;
+  accent-color: #f9a781;
+}
+kbd {
+  color: #ffe7d6;
+  font-family: ui-monospace, monospace;
+}
+#status:empty {
+  display: none;
+}
+#status {
+  color: #ffd3ba;
+}
+.alternate {
+  text-align: center;
+}
+.alternate h1 {
+  font-size: clamp(3.4rem, 13vw, 8rem);
+  overflow-wrap: anywhere;
+}
+.alternate button {
+  margin-top: 2rem;
+  border: 1px solid #ffffff35;
+  border-radius: .65rem;
+  padding: .65rem 1.1rem;
+  background: #ffffff13;
+}
+.alternate button:hover {
+  background: #ffffff25;
+}
+
+@media (max-width: 960px) {
+  .effects {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+@media (max-width: 620px) {
+  .hero {
+    grid-template-columns: 1fr minmax(5.5rem, .55fr);
+    min-height: 10rem;
+  }
+  .hero-mark img {
+    width: 100%;
+  }
+  .effects {
+    grid-template-columns: 1fr;
+    gap: .55rem;
+  }
+  .effect {
+    grid-template-columns: 5.5rem 1fr;
+    grid-template-rows: 1fr 1fr;
+    align-items: center;
+    column-gap: .8rem;
+    padding: 0 .7rem 0 0;
+  }
+  .effect-art {
+    height: 4rem;
+    margin: 0;
+    grid-row: span 2;
+    border-bottom: 0;
+    border-right: 1px solid #ffffff17;
+  }
+  .effect-name {
+    align-self: end;
+  }
+  .effect-description {
+    align-self: start;
+    margin-top: 0;
+  }
+  .controls {
+    margin-top: 1rem;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .effect {
+    transition: none;
+  }
+}
