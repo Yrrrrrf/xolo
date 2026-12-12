@@ -1,4 +1,8 @@
-# @yrrrrrf/xolo
+# xolo
+
+[![JSR](https://jsr.io/badges/@yrrrrrf/xolo)](https://jsr.io/@yrrrrrf/xolo)
+[![npm](https://img.shields.io/npm/v/xolo)](https://www.npmjs.com/package/xolo)
+[![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
 
 Framework-independent welcome transitions for browser applications.
 
@@ -8,13 +12,20 @@ and the exact frame the destination screen is revealed.
 
 ## Install
 
+The same package is published to JSR as `@yrrrrrf/xolo` and to npm as `xolo`.
+
 ```sh
-# Deno
+# Deno (JSR)
 deno add jsr:@yrrrrrf/xolo
 
-# npm / pnpm / bun / yarn
-npx jsr add @yrrrrrf/xolo
+# Node / bundlers (npm, pnpm, bun, yarn)
+npm install xolo
 ```
+
+The examples below import from `@yrrrrrf/xolo`. With the npm package, import
+from `xolo` instead; subpaths are identical (`xolo/canvas`, `xolo/audio`,
+`xolo/math`). It ships as ESM with type declarations and has no runtime
+dependencies.
 
 ## Quick start
 

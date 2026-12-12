@@ -11,6 +11,22 @@
     "./audio": "./src/audio/mod.ts",
     "./math": "./src/math/mod.ts"
   },
+  "repository": "github:Yrrrrrf/xolo",
+  "ship": {
+    "npmName": "xolo",
+    "keywords": [
+      "welcome",
+      "intro",
+      "splash-screen",
+      "transition",
+      "animation",
+      "canvas",
+      "web-audio",
+      "easter-egg",
+      "browser",
+      "framework-agnostic"
+    ]
+  },
   "compilerOptions": {
     "lib": ["deno.ns", "dom", "dom.iterable", "esnext"],
     "strict": true,
