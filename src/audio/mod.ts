@@ -1,17 +1,50 @@
+/**
+ * Synthesized Web Audio cues scheduled on the effect's clock.
+ *
+ * Most effects pass cues through `defineCanvasEffect({ sound })` from
+ * `@yrrrrrf/xolo/canvas`. Use {@linkcode createSound} directly in custom
+ * `WelcomeEffect` implementations.
+ *
+ * @example
+ * ```ts
+ * import { createSound, type SoundCue } from "@yrrrrrf/xolo/audio";
+ *
+ * const whoosh: SoundCue = {
+ *   at: 0.2, span: 1.2, gain: 0.12, attack: 0.3,
+ *   voice: "noise", sweep: [400, 2400],
+ * };
+ * const player = createSound(true, 7, [whoosh]);
+ * player.start(0); // from the first animation frame
+ * player.dispose(); // when playback ends
+ * ```
+ *
+ * @module
+ */
 import { randomFrom } from "../math/mod.ts";
 
+/** One synthesized sound event, timed in seconds on the effect clock. */
 export interface SoundCue {
+  /** Start time in seconds since playback began. */
   at: number;
+  /** Duration in seconds. */
   span: number;
+  /** Peak volume, from 0 to 1. Kept low (around 0.1–0.2) because cues overlap. */
   gain: number;
+  /** Seconds to reach peak volume. Capped at 70% of `span`. */
   attack: number;
+  /** Oscillator wave, or filtered seeded noise. */
   voice: "triangle" | "sine" | "noise";
+  /** Frequency in Hz, swept exponentially from start to end. For noise, the filter frequency. */
   sweep: readonly [from: number, to: number];
+  /** Filter type for `"noise"` voices. Defaults to `"bandpass"`. */
   filter?: BiquadFilterType;
 }
 
+/** Plays a score of cues for one playback. */
 export interface SoundPlayer {
+  /** Schedule the cues, aligned to `elapsed` seconds. Only the first call has an effect. */
   start(elapsed: number): void;
+  /** Fade out and stop any scheduled sound. */
   dispose(): void;
 }
 
@@ -83,7 +116,12 @@ function voice(
   return source;
 }
 
-/** Unlock on the initiating click and schedule cues from the first animation frame. */
+/**
+ * Unlock on the initiating click and schedule cues from the first animation frame.
+ *
+ * Returns a silent player when `enabled` is `false` or Web Audio is unavailable.
+ * `seed` makes noise voices deterministic.
+ */
 export function createSound(
   enabled: boolean,
   seed: number,

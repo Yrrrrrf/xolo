@@ -1,6 +1,7 @@
 import { MAIN_SCREEN } from "./screens.ts";
 import type { PlayOptions, PlayResult, WelcomeController } from "./types.ts";
 
+/** Where {@linkcode playOnce} remembers that the transition has played. */
 export interface StorageOptions {
   /** Storage key used to remember that the welcome transition has already played. */
   key?: string;
@@ -8,6 +9,7 @@ export interface StorageOptions {
   storage?: "session" | "local" | Storage;
 }
 
+/** Playback and storage options for {@linkcode playOnce}. */
 export interface PlayOnceOptions extends PlayOptions, StorageOptions {}
 
 const defaultStorageKey = "xolo:seen";

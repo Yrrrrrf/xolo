@@ -1,11 +1,21 @@
 import type { EffectContext } from "../core/types.ts";
 
+/** A full-stage canvas with a centered logo element. */
 export interface CanvasStage {
+  /** 2D context of the full-stage canvas. */
   context: CanvasRenderingContext2D;
+  /** Centered logo image, hidden when there is no logo. Starts transparent. */
   mark: HTMLImageElement;
+  /** Resize to the stage (DPR capped at 2), clear, and return the size in CSS pixels. */
   size(): { width: number; height: number };
 }
 
+/**
+ * Mount a full-stage canvas and a centered logo into the effect's stage.
+ *
+ * Waits for the logo to decode, and throws if the playback is aborted
+ * meanwhile. `glow` is the CSS color of the logo's drop shadow.
+ */
 export async function canvasStage(
   { stage, logo, signal }: EffectContext,
   glow: string,
@@ -65,6 +75,7 @@ export async function canvasStage(
   };
 }
 
+/** Set the logo's opacity (0 to 1) and scale around its center. */
 export function placeMark(
   mark: HTMLImageElement,
   opacity: number,

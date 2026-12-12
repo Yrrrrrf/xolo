@@ -1,56 +1,44 @@
 {
-  "name": "@yrrrrrf/xolo",
-  "version": "0.0.1",
-  "description": "Framework-independent welcome transitions for browser applications.",
-  "author": "Fernando Bryan Reza Campos <fer.rezac@outlook.com>",
-  "readme": "README.md",
-  "license": "MIT",
-  "exports": {
-    ".": "./src/mod.ts",
-    "./canvas": "./src/canvas/mod.ts",
-    "./audio": "./src/audio/mod.ts",
-    "./math": "./src/math/mod.ts"
-  },
-  "repository": "github:Yrrrrrf/xolo",
-  "ship": {
-    "keywords": [
-      "welcome",
-      "intro",
-      "splash-screen",
-      "transition",
-      "animation",
-      "canvas",
-      "web-audio",
-      "easter-egg",
-      "browser",
-      "framework-agnostic"
-    ]
-  },
-  "compilerOptions": {
-    "lib": ["deno.ns", "dom", "dom.iterable", "esnext"],
-    "strict": true,
-    "noUncheckedIndexedAccess": true
-  },
-  "tasks": {
-    "check": "deno check src/mod.ts src/canvas/mod.ts src/audio/mod.ts src/math/mod.ts",
-    "test": "deno test",
-    "publish:dry": "deno publish --dry-run"
-  },
-  "publish": {
-    "include": [
-      "src/",
-      "README.md",
-      "LICENSE",
-      "deno.json"
-    ],
-    "exclude": [
-      "examples/",
-      "**/*_test.ts"
-    ]
-  },
-  "exclude": [
-    "build/",
-    "dist/",
-    "examples/"
-  ]
+	"name": "@yrrrrrf/xolo",
+	"version": "0.0.2-rc0",
+	"description": "Framework-independent welcome transitions for browser applications.",
+	"author": "Fernando Bryan Reza Campos <fer.rezac@outlook.com>",
+	"readme": "README.md",
+	"license": "MIT",
+	"exports": {
+		".": "./src/mod.ts",
+		"./canvas": "./src/canvas/mod.ts",
+		"./audio": "./src/audio/mod.ts",
+		"./math": "./src/math/mod.ts"
+	},
+	"repository": "github:Yrrrrrf/xolo",
+	"ship": {
+		"keywords": [
+			"welcome",
+			"intro",
+			"splash-screen",
+			"transition",
+			"animation",
+			"canvas",
+			"web-audio",
+			"easter-egg",
+			"browser",
+			"framework-agnostic"
+		]
+	},
+	"compilerOptions": {
+		"lib": ["dom", "dom.iterable", "esnext"],
+		"strict": true,
+		"noUncheckedIndexedAccess": true
+	},
+	"tasks": {
+		"check": "deno check src/mod.ts src/canvas/mod.ts src/audio/mod.ts src/math/mod.ts",
+		"test": "deno test",
+		"publish:dry": "deno publish --dry-run"
+	},
+	"publish": {
+		"include": ["src/", "README.md", "LICENSE", "deno.json"],
+		"exclude": ["examples/", "**/*_test.ts"]
+	},
+	"exclude": ["build/", "dist/", "examples/"]
 }

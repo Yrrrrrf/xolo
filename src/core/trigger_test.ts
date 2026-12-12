@@ -1,3 +1,4 @@
+/// <reference lib="deno.ns" />
 import { matchTrigger } from "./trigger.ts";
 
 function keydown(

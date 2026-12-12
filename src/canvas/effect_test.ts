@@ -1,3 +1,4 @@
+/// <reference lib="deno.ns" />
 import { defineCanvasEffect } from "./mod.ts";
 
 function assert(condition: unknown, message: string): asserts condition {

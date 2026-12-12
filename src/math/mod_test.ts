@@ -1,3 +1,4 @@
+/// <reference lib="deno.ns" />
 import { clamp, color, ease, randomFrom } from "./mod.ts";
 
 function assert(condition: unknown, message: string): asserts condition {

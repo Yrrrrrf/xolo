@@ -1,3 +1,4 @@
+/// <reference lib="deno.ns" />
 import { playOnce, resetPlayed } from "./once.ts";
 import type { PlayResult, WelcomeController } from "./types.ts";
 

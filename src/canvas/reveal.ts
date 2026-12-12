@@ -1,7 +1,17 @@
 import { ease } from "../math/mod.ts";
 
+/** Side length, in cells, of the square grid that `markReveal` uses. */
 export const markResolution = 152;
 
+/**
+ * Build a drawer that reveals the logo cell by cell, each cell lighting up in
+ * `tint` and then settling to the original artwork.
+ *
+ * `arrivals` holds one arrival time in seconds per cell, in row-major order
+ * (`markResolution * markResolution` entries). `settle` is how long a cell takes
+ * to become solid. The returned function draws the logo into `w` × `h` at
+ * `time`, and draws it plainly once every cell has settled.
+ */
 export function markReveal(
   logo: HTMLImageElement,
   arrivals: Float32Array,
